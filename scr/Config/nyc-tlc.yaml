@@ -1,0 +1,33 @@
+dataset: nyc_tlc
+
+source:
+  bucket: s3bucketpruebatecnica
+  prefix: bronzelayer/nyc-tlc/
+  format: parquet
+
+mapping:
+  pickup_datetime: tpep_pickup_datetime
+  dropoff_datetime: tpep_dropoff_datetime
+
+target:
+  bucket: s3bucketpruebatecnica
+  prefix: silverlayer/nyc_tlc/
+  format: parquet
+  partition_by:
+    - year
+    - month
+
+quality:
+  not_null:
+    - pickup_datetime
+    - dropoff_datetime
+  min_value:
+    passenger_count: 1
+  range:
+    passenger_count: [1, 6]
+    trip_distance: [0, 100]
+    fare_amount: [0, 1000]
+
+incremental:
+  checkpoint: ops/metadata/nyc_tlc.json
+

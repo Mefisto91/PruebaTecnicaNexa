@@ -1,0 +1,20 @@
+dataset: fact_trips
+
+sources:
+  trips:
+    bucket: s3bucketpruebatecnica
+    prefix: silverlayer/nyc_tlc/
+  zones:
+    bucket: s3bucketpruebatecnica
+    prefix: bronzelayer/zonas/taxi_zone_lookup.csv
+
+target:
+  bucket: s3bucketpruebatecnica
+  prefix: goldlayer/fact_trips/
+  format: parquet
+  partition_by:
+    - year
+    - month
+
+incremental:
+  checkpoint: ops/metadata/fact_trips.json

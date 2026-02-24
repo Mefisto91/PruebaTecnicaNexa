@@ -1,0 +1,47 @@
+[
+  {
+    "Name": "trip_id",
+    "Type": "string",
+    "Comment": ""
+  },
+  {
+    "Name": "vendorid",
+    "Type": "int",
+    "Comment": ""
+  },
+  {
+    "Name": "pickup_datetime",
+    "Type": "timestamp",
+    "Comment": ""
+  },
+  {
+    "Name": "dropoff_datetime",
+    "Type": "timestamp",
+    "Comment": ""
+  },
+  {
+    "Name": "passenger_count",
+    "Type": "int",
+    "Comment": ""
+  },
+  {
+    "Name": "pulocationid",
+    "Type": "int",
+    "Comment": ""
+  },
+  {
+    "Name": "dolocationid",
+    "Type": "int",
+    "Comment": ""
+  },
+  {
+    "Name": "pickup_zone",
+    "Type": "string",
+    "Comment": ""
+  },
+  {
+    "Name": "dropoff_zone",
+    "Type": "string",
+    "Comment": ""
+  }
+]
